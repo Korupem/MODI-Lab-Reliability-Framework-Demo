@@ -3457,3 +3457,287 @@ Object.assign(window.__RELIAFY_ZH_EXTRA__, {
  "Create RBD": "创建 RBD"
 });
 (function trimZhFinal12(){const s=window.__RELIAFY_ZH_EXTRA__||{},o={};for(const k of Object.keys(s)){const t=k.trim();if(t)o[t]=s[k];}window.__RELIAFY_ZH_EXTRA__=o;})();
+
+/* modi-extra-2 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Sort by": "排序方式",
+ "Sort the lifetimes by": "寿命排序依据",
+ "Time (months)": "时间（月）",
+ "months (months)": "月",
+ "Time (minutes)": "时间（分钟）",
+ "minutes (minutes)": "分钟",
+ "minute": "分钟",
+ "minutes": "分钟",
+ "month": "月",
+ "months": "个月",
+ "hours": "小时",
+ "hour": "小时",
+ "days": "天",
+ "day": "天",
+ "min": "分钟",
+ "start_h to stop_h": "start_h 到 stop_h",
+ "e.g.": "例如",
+ "Every unit is read as failed. If some were still running, check the status column (c) and which way round it is.": "所有单元都按失效读取。如果有些仍在运行，请检查状态列（c）及其 0/1 的取值方向。",
+ "No unit is read as failed. If some failed, check the status column (c) and which way round it is.": "没有单元被按失效读取。如果有些已失效，请检查状态列（c）及其 0/1 的取值方向。",
+ "60 lines, top to bottom": "60 行，从上到下",
+ "Lifetimes": "寿命图",
+ "Choose how to split the data, then Compare.": "选择如何拆分数据，然后点击“比较”。",
+ "Comparing…": "正在比较…",
+ "Time column": "时间列",
+ "Split by": "分组依据",
+ "Failed or still running?": "失效还是仍在运行？",
+ "— none: blank mode = running —": "— 无：模式为空表示仍在运行 —",
+ "— none: every row failed —": "— 无：所有行均为失效 —",
+ "— none —": "— 无 —",
+ "Compare splits the units into groups and compares each mode across them. ": "“比较”会把单元分成多组，并比较各组中的每个故障模式。",
+ "To see the failure modes side by side for the whole data,": "要查看整个数据集中各故障模式的并列对比，",
+ "fit by failure mode": "按故障模式拟合",
+ "Split by groups of units (a site, a supplier), not by the failure mode. ": "按单元组（站点、供应商）分组，而不是按故障模式分组。",
+ "How the comparison works": "比较原理",
+ "The time to average life over. Auto: as far as every group has data.": "计算平均寿命的时间范围。自动：取各组都有数据的最大范围。",
+ "Say what each status value means first": "请先说明每个状态值的含义",
+ "Comparison settings": "比较设置",
+ "Add to library": "添加到资料库",
+ "Add to library…": "添加到资料库…",
+ "Create the library": "创建资料库",
+ "New library": "新建资料库",
+ "A library holds copies of your datasets and models, to keep, share with other workspaces or publish. Add to it with ": "资料库保存你的数据集和模型副本，便于保留、与其他工作区共享或发布。可通过",
+ " on a dataset’s page or in a model’s ⋯ menu.": "在数据集页面或模型的 ⋯ 菜单中添加。",
+ "Adds ": "把 ",
+ " to a library of yours. The library keeps a copy as it is now; later edits here don’t change it.": " 添加到你的资料库。资料库会保存当前内容的副本；之后在此处的修改不会影响它。",
+ "this dataset": "此数据集",
+ "this model": "此模型",
+ "Put several items on one page with a title and notes, ready to print.": "把多个项目放在一页，配上标题和备注，便于打印。",
+ "Nothing is public until you create a link.": "在创建链接之前，内容不会公开。",
+ "This report belongs to ": "本报告属于 ",
+ ": every member sees it.": "：所有成员都能看到。",
+ "Author or organisation": "作者或机构",
+ "e.g. Jane Doe, Acme Mining": "例如：张三，某公司",
+ "Introduction": "引言",
+ "Sections": "章节",
+ "Add an item below.": "在下方添加一个项目。",
+ "Add an item": "添加项目",
+ "Find an item": "查找项目",
+ "Find an item by name or kind": "按名称或类型查找项目",
+ "All kinds": "全部类型",
+ "Nothing matches. Try other words or All kinds.": "没有匹配项，请换用其他关键词或“全部类型”。",
+ "Nothing left to add.": "没有可添加的项目了。",
+ "Items you can add": "可添加的项目",
+ "Add": "添加",
+ "e.g. Pump station review, Q3": "例如：泵站评审，Q3",
+ "What the report covers and what it found (optional)": "报告涵盖内容与主要发现（可选）",
+ "Strategy analysis": "策略分析",
+ "“Most done by” is optional: the time 95% of that line's repairs are done by, which is what gives M_max.": "“大多数完成时间”为可选：该行 95% 的维修完成的时间，用于确定 M_max。",
+ "Optional: the time most (95%) of this line's repairs are done by. It gives the spread, which M_max needs.": "可选：该行大多数（95%）维修完成的时间。它用于给出离散程度，M_max 需要该值。",
+ "Most done by": "大多数完成时间",
+ "Part no.": "零件编号",
+ "parts no.": "零件编号",
+ "Enter each step of a repair; its MTTR is their sum. ": "输入每次维修的各步骤；其 MTTR 为各步骤之和。",
+ "Give each line its mean time to repair (MTTR). ": "为每行填写平均修复时间（MTTR）。",
+ "Share of failures": "故障占比",
+ "Share of failures: ": "故障占比：",
+ " of units": " 的单元",
+ "Any mode": "任一模式",
+ "Its chance by then over any mode's: the estimate, allowing for units still running": "届时该模式的失效概率占任一模式的比例：该估计已考虑仍在运行的单元",
+ "No": "不含",
+ "on now": "（相对当前）",
+ "by": "在",
+ "By": "按",
+ "at": "在",
+ "At": "在",
+ "for": "：",
+ "OK": "正常",
+ "Best": "最优",
+ "Rayleigh": "瑞利",
+ "Gumbel": "耿贝尔",
+ "Logistic": "逻辑斯蒂",
+ "Arrhenius": "阿伦尼乌斯",
+ "Nelson-Aalen": "内尔森-阿伦",
+ "Wald": "瓦尔德",
+ "Fisher": "费舍尔",
+ "Failures over the horizon and what they cost.": "预测期内的故障及其成本。",
+ "Failures and planned replacements over the horizon, the parts they need and what they cost.": "预测期内的故障与计划更换、所需零件及其成本。",
+ "Likely range (90% two-sided)": "可能范围（90% 双侧）",
+ "Average a month": "月均",
+ "Failures expected": "预期故障数",
+ "Chance of one or more": "发生一次及以上的概率",
+ "Expected failures": "预期故障数",
+ "Expected failures rise above ": "预期故障数超过 ",
+ "Expected failures change by ": "预期故障数变化超过 ",
+ " or more failures expected within ": " 或更多预期故障，时间范围 ",
+ "Rises above N": "超过 N",
+ "Changes by more than P%": "变化超过 P%",
+ "X or more failures within Y ": "Y 内出现 X 次或更多故障",
+ "Save & forecast": "保存并预测",
+ "Then Save & forecast.": "然后点击“保存并预测”。",
+ "Review every": "检查间隔",
+ "Review every (months)": "检查间隔（月）",
+ "Parts per failure": "每个故障的零件数",
+ "In stock now": "当前库存",
+ "Cost each": "单位成本",
+ "Hours if it fails": "失效时工时",
+ "Spares each time": "每次备件数",
+ "Tracked items": "跟踪项目",
+ "Register item": "登记项目",
+ "Example items are read-only — register your own item to add measurements.": "示例项目为只读——请登记你自己的项目以添加测量数据。",
+ "parts per failure": "每个故障的零件数",
+ "parts or failure mode": "零件或故障模式",
+ "Fluid filter assembly": "流体过滤组件",
+ "Pipe connection": "管道连接",
+ "Other parts": "其他零件",
+ "Tubing connection": "管路连接",
+ "About these models": "关于这些模型",
+ "Its own model: ": "自带模型：",
+ "from the input": "来自输入",
+ "Search this library": "搜索本资料库",
+ "Equipment type": "设备类型",
+ "Every equipment type": "每种设备类型",
+ "Every failure mode": "每种故障模式",
+ "Every type": "每种类型",
+ "By name": "按名称",
+ "Name, equipment, failure mode": "名称、设备、故障模式",
+ "Every record here:": "此处每条记录：",
+ "Pump field returns": "泵现场返回",
+ "Valve seal life vs. temperature & load": "阀密封件寿命与温度、载荷的关系",
+ "Insulating fluid breakdown vs. voltage": "绝缘液体击穿与电压的关系",
+ "Compressor fleet — repair history": "压缩机群 — 维修历史",
+ "Coastal": "沿海",
+ "Inland": "内陆",
+ "站点 Coastal": "沿海站点",
+ "站点 Inland": "内陆站点"
+});})();
+
+/* modi-extra-3 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Assumes": "假设",
+ "From the forecast's simulation: each item's remaining life given its use, then new ones' lives": "来自预测仿真：先按使用情况给出每个项目的剩余寿命，再给出新项目的寿命",
+ "From the forecast's simulation: each item's remaining life given its use, then new ones' lives. Ranges are 90%.": "来自预测仿真：先按使用情况给出每个项目的剩余寿命，再给出新项目的寿命。范围为 90%。",
+ "Ranges are 90%.": "范围为 90%。",
+ "Add the cost of a failure (and of a planned replacement) under Change settings for a budget.": "要估算预算，请在“更改设置”中填写一次失效（以及计划更换）的成本。",
+ "Change settings": "更改设置",
+ "Spares: how many to hold": "备件：需要持有多少",
+ "For the replacement part: the stock that covers the lead time at your service level, from this forecast's own distribution.": "对于更换零件：根据本预测自身的分布，给出在服务水平下覆盖提前期的库存。",
+ "Use this for a fleet of individual items with known ages and a life model, with a lead time. For a stream of replacements counted as one process, such as a fleet's replacements against fleet hours, use the Calculator's stock to hold on a ": "这适用于有已知役龄和寿命模型的单个设备群，并指定提前期。如果更换是按整体过程计数（例如按设备群工时统计更换），请使用计算器中针对",
+ "repairable model": "可修模型",
+ "Lead time (months)": "提前期（月）",
+ "Service level": "服务水平",
+ "95% (default)": "95%（默认）",
+ "Year": "年份",
+ "Cost each time": "每次成本",
+ "(\"": "（\""
+});})();
+
+/* modi-extra-4 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ ". Ranges are ": "。范围为 ",
+ "Set the replacement part’s lead time": "请设置更换零件的提前期",
+ ", then ": "，然后 ",
+ "Ranges are ": "范围为 "
+});})();
+
+/* modi-extra-5 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Type a name, or what you want to do (“test planning”, “availability”). Use ↑ ↓ to move, Tab to jump a group, Enter to open.": "输入名称，或你想做的事（如“试验规划”“可用性”）。用 ↑ ↓ 移动，Tab 切换分组，Enter 打开。",
+ "Data, models, diagrams, pages, guides…": "数据、模型、框图、页面、指南…",
+ "New team…": "新建团队…",
+ "New team": "新建团队",
+ "搜索 结果": "搜索结果"
+});})();
+
+/* modi-extra-6 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Compare splits the units into groups and compares each mode across them.": "“比较”会把单元分成多组，并比较各组中的每个故障模式。",
+ "Adds": "把",
+ "to a library of yours. The library keeps a copy as it is now; later edits here don’t change it.": "添加到你的资料库。资料库会保存当前内容的副本；之后在此处的修改不会影响它。",
+ "A library holds copies of your datasets and models, to keep, share with other workspaces or publish. Add to it with": "资料库保存你的数据集和模型副本，便于保留、与其他工作区共享或发布。可通过",
+ "on a dataset’s page or in a model’s ⋯ menu.": "在数据集页面或模型的 ⋯ 菜单中添加。"
+});})();
+
+
+/* modi-extra-7 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Type a name": "输入名称",
+ ", or what you want to do (“test planning”, “availability”). Use ↑ ↓ to move, Tab to jump a group, Enter to open.": "，或你想做的事（如“试验规划”“可用性”）。用 ↑ ↓ 移动，Tab 切换分组，Enter 打开。",
+ "Window": "窗口",
+ "＋ New team…": "＋ 新建团队…",
+ "New team…": "新建团队…"
+});})();
+
+
+/* modi-extra-8 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Sample items are read-only — register your own item to add measurements.": "示例项目为只读——请登记你自己的项目以添加测量数据。"
+});})();
+
+
+/* modi-extra-9 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "gate": "逻辑门"
+});})();
+
+
+/* modi-extra-10 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "valve": "阀门",
+ "microcircuit": "微电路",
+ "pump": "泵",
+ "relief_valve": "泄压阀",
+ "semiconductor": "半导体",
+ "capacitor": "电容器",
+ "resistor": "电阻器",
+ "instrument_control": "仪表控制",
+ "electrical": "电气",
+ "connector": "连接器",
+ "electronic_other": "其他电子件",
+ "filter_strainer": "过滤器/滤网",
+ "vessel_tank": "容器/储罐",
+ "compressed_air": "压缩空气",
+ "damper": "风门",
+ "hvac": "暖通空调",
+ "fan": "风机",
+ "heat_exchanger": "换热器",
+ "pipe": "管道",
+ "control_rod": "控制棒",
+ "circuit_board": "电路板",
+ "switch": "开关",
+ "inductive": "电感",
+ "rotating": "旋转部件",
+ "generator": "发电机",
+ "seal": "密封件",
+ "bearing": "轴承",
+ "spring": "弹簧",
+ "motor": "电机",
+ "compressor": "压缩机",
+ "actuator": "执行器",
+ "sensor": "传感器",
+ "transducer": "变送器",
+ "battery": "电池",
+ "breaker": "断路器",
+ "heater": "加热器",
+ "tank": "储罐",
+ "vessel": "容器",
+ "Fails to operate": "无法运行",
+ "Fails to open": "无法打开",
+ "Fails to close": "无法关闭",
+ "Fails to open or close": "无法开启或关闭",
+ "Fails to start": "无法启动",
+ "Fails to run": "无法运行",
+ "Spurious operation": "误动作",
+ "External leak, small": "外部泄漏（小）",
+ "External leak, large": "外部泄漏（大）",
+ "Internal leak, small": "内部泄漏（小）",
+ "Internal leak, large": "内部泄漏（大）",
+ "Plugs": "堵塞",
+ "All its failure modes": "全部故障模式",
+ "Fails to run, first hour": "运行第一小时失效",
+ "Fails to run, after the first hour": "运行一小时后失效"
+});})();
+
+
+/* modi-extra-11 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Every": "每种"
+});})();
+
+/* trim-final */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||{},o={};for(var k in s){var t=k.trim();if(t)o[t]=s[k];}window.__RELIAFY_ZH_EXTRA__=o;})();
