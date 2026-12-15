@@ -48,7 +48,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -63,7 +63,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -702,7 +702,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -718,7 +718,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -1395,7 +1395,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -1407,7 +1407,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -1961,7 +1961,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -1972,7 +1972,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -2399,7 +2399,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -2410,7 +2410,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -2837,7 +2837,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -2848,7 +2848,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -3201,7 +3201,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -3212,7 +3212,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -3530,7 +3530,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -3541,7 +3541,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -3891,7 +3891,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -3902,7 +3902,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -4270,7 +4270,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -4281,7 +4281,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -4600,7 +4600,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -4611,7 +4611,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -4930,7 +4930,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -4943,7 +4943,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -5208,7 +5208,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -5488,7 +5488,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -6046,7 +6046,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -6566,7 +6566,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -6575,7 +6575,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -6656,7 +6656,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -7079,7 +7079,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -7486,7 +7486,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -7499,7 +7499,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -8078,7 +8078,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -8091,7 +8091,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -8597,7 +8597,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -8614,7 +8614,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -9003,7 +9003,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -9020,7 +9020,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -9407,7 +9407,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -9419,7 +9419,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -9799,7 +9799,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -10274,7 +10274,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -10732,7 +10732,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -10750,7 +10750,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -11182,7 +11182,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -11360,7 +11360,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -11373,7 +11373,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -11706,7 +11706,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -11721,7 +11721,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -12148,7 +12148,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -12163,7 +12163,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -12435,7 +12435,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -12450,7 +12450,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -12795,7 +12795,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -12810,7 +12810,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -13015,7 +13015,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -13229,7 +13229,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -13428,7 +13428,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -13969,7 +13969,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -13982,7 +13982,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -14451,7 +14451,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -14996,7 +14996,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -15549,7 +15549,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -15558,7 +15558,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -15881,7 +15881,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -16483,7 +16483,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -16667,7 +16667,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -16809,7 +16809,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -16826,7 +16826,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -17294,7 +17294,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -17311,7 +17311,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -17645,7 +17645,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -17843,7 +17843,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -18111,7 +18111,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -18288,7 +18288,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -18496,7 +18496,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -18954,7 +18954,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -18968,7 +18968,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -19615,7 +19615,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -20069,7 +20069,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -20401,7 +20401,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -20416,7 +20416,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -20544,7 +20544,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -20559,7 +20559,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -20687,7 +20687,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -20703,7 +20703,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -20876,7 +20876,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -20888,7 +20888,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -20954,7 +20954,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -20966,7 +20966,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21133,7 +21133,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21146,7 +21146,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21212,7 +21212,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21225,7 +21225,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21291,7 +21291,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21304,7 +21304,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21395,7 +21395,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21406,7 +21406,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21564,7 +21564,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21643,7 +21643,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21655,7 +21655,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21720,7 +21720,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21733,7 +21733,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21799,7 +21799,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21812,7 +21812,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -21873,7 +21873,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -21885,7 +21885,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -22015,7 +22015,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -22029,7 +22029,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -22130,7 +22130,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [
@@ -22141,7 +22141,7 @@
    "units": {
     "value": "per_million_hours",
     "time_basis": "operating",
-    "as_given": "failures per million hours"
+    "as_given": "每百万小时失效数"
    },
    "summary": {
     "mean": null
@@ -22279,7 +22279,7 @@
    "basis": "prediction_model",
    "failure_mode": {
     "code": "ALL",
-    "name": "Any failure",
+    "name": "任意失效",
     "meaning": "Its failure rate as the handbook models it: a base rate scaled by its conditions."
    },
    "failure_modes": [

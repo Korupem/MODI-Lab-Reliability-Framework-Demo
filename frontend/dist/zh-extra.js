@@ -3153,7 +3153,7 @@ Object.assign(window.__RELIAFY_ZH_EXTRA__, {
   "Slurry pumps — repair rate by site and duty": "浆液泵 — 按站点和工况的维修率",
   "Bearing preventive replacement": "轴承预防性更换",
   "Secondary brake circuit — failure finding": "备用制动回路 — 故障发现",
-  "Insulating fluid — Weibull ALT on voltage": "绝缘流体 — 电压威布尔 ALT",
+  "Insulating fluid — Weibull ALT on voltage": "绝缘流体 — 电压威布尔加速寿命模型",
   "Valve seal — Weibull ALT on temp & load": "阀密封件 — 温度与载荷威布尔 ALT",
   "Brake pad wear — linear degradation": "制动片磨损——线性退化",
   "Feed pumps — condition and life": "进料泵 — 状态与寿命",
@@ -3181,3 +3181,161 @@ Object.assign(window.__RELIAFY_ZH_EXTRA__, {
   "Test details and residuals": "检验详情与残差"
 });
 (function trimZhFinal7(){const s=window.__RELIAFY_ZH_EXTRA__||{},o={};for(const k of Object.keys(s)){const t=k.trim();if(t)o[t]=s[k];}window.__RELIAFY_ZH_EXTRA__=o;})();
+
+Object.assign(window.__RELIAFY_ZH_EXTRA__, {
+ "Items in service: latest condition, predicted remaining life and alarms.": "在役项目：最新状态、预测剩余寿命与告警。",
+ "New tracked fleet": "新建跟踪机群",
+ "Tracked fleet": "跟踪机群",
+ "Tracked fleets": "跟踪机群",
+ "Health": "健康状况",
+ "healthy": "健康",
+ "Next predicted failure": "下一次预测失效",
+ "下一步 predicted failure": "下一次预测失效",
+ "Search tracked fleets…": "搜索跟踪机群…",
+ "Delivery trucks — brake pads": "送货卡车 — 制动片",
+ "1 tracked fleet": "1 个跟踪机群",
+ "Pick the data, choose a model and fit, then review and save.": "选择数据、选择模型并拟合，然后检查并保存。",
+ "Drop a CSV or Excel file here or": "将 CSV 或 Excel 文件拖到此处，或",
+ "click to browse": "点击浏览",
+ "Not time-to-failure data? Model one-shot / protective equipment:": "不是失效时间数据？拟合一次性/保护设备模型：",
+ "Per-demand": "按需",
+ "Condition readings (vibration, oil analysis) on the same units as well as their failures?": "同一批单元除了失效数据，还有状态读数（振动、油液分析）？",
+ ": it takes the lives and the readings together, and adds the readings to the dataset there.": "：它会同时使用寿命数据和读数，并在该处将读数添加到数据集。",
+ "Upload a CSV or Excel file to continue": "上传 CSV 或 Excel 文件以继续",
+ "Times to failure, one per line (or separated by commas / spaces). Add a second column for censoring:": "失效时间，每行一个（或用逗号/空格分隔）。添加第二列表示删失：",
+ "0 = the unit failed": "0 = 单元已失效",
+ "1 = it was still running": "1 = 单元仍在运行",
+ "when observation stopped.": "表示观测停止时的状态。",
+ "Use these values": "使用这些数值",
+ "Paste your values to continue": "粘贴数值以继续",
+ "One value per line, e.g.\n312\n420\n506\n\nor with a censoring flag:\n120 0\n340 0\n500 1": "每行一个数值，例如：\n312\n420\n506\n\n或带删失标记：\n120 0\n340 0\n500 1",
+ "Paste or type": "粘贴或输入",
+ "Planning value of n": "n 的规划值",
+ ": give the use stress.": "：请输入使用应力。",
+ "Starting from the fit of": "起始拟合模型：",
+ "Life = 1 / (a·Vⁿ).": "寿命 = 1 / (a·Vⁿ)。",
+ "Checking…": "校验中…",
+ "Checking the diagram after your change": "正在校验修改后的框图",
+ "Nothing to check yet: click for the list": "暂无可检查项：点击查看列表",
+ "This diagram hasn't been saved. Save keeps it.": "此框图尚未保存。保存后会保留。",
+ "Add blocks with + Add block or a right-click · select a block or a line first to wire it in · drag to connect · double-click to edit": "使用 + 添加模块或右键添加模块 · 先选择模块或连线再接入 · 拖动以连接 · 双击编辑",
+ "Add blocks with + Add block or a right-click · select a block or a line first to wire it in · drag to connect · double-click to 编辑": "使用 + 添加模块或右键添加模块 · 先选择模块或连线再接入 · 拖动以连接 · 双击编辑",
+ "No unit": "无单位",
+ "life at each level": "各水平寿命",
+ "shape at each level": "各水平形状",
+ "life against Voltage (kV)": "寿命随电压（kV）变化",
+ "life against Temperature (°C)": "寿命随温度（°C）变化",
+ "life against Load": "寿命随载荷变化",
+ "degradation paths": "退化路径",
+ "induced life": "诱导寿命",
+ "reliability and design life": "可靠度与设计寿命",
+ "Expected failures per system": "每系统预期失效数",
+ "condition and life": "状态与寿命",
+ "linear degradation": "线性退化",
+ "repair rate by site and duty": "按站点和工况的维修率",
+ "imperfect repair": "不完全维修",
+ "Weibull ALT on voltage": "电压威布尔加速寿命模型",
+ "Weibull ALT on temp & load": "温度与载荷威布尔 ALT",
+ "Weibull, right-censored": "威布尔，右删失",
+ "competing risks": "竞争风险",
+ "绝缘流体 — Weibull ALT on voltage": "绝缘流体 — 电压威布尔加速寿命模型",
+ "阀密封件 — Weibull ALT on temp & load": "阀密封件 — 温度与载荷威布尔 ALT",
+ "制动片磨损 — linear degradation": "制动片磨损 — 线性退化",
+ "进料泵 — condition and life": "进料泵 — 状态与寿命",
+ "泵寿命 — Weibull, right-censored": "泵寿命 — 威布尔，右删失",
+ "泵轴承 — Weibull PH on changing load": "泵轴承 — 变载荷威布尔 PH",
+ "阀密封件寿命 — Weibull PH on temp & load": "阀密封件寿命 — 温度与载荷威布尔 PH",
+ "压缩机群 — imperfect repair": "压缩机群 — 不完全维修",
+ "浆液泵 — repair rate by site and duty": "浆液泵 — 按站点和工况的维修率",
+ "What it is": "说明",
+ ". The part stops doing its job, in any way: the handbook's rate covers every failure mode together.": ". 零件以任何方式停止工作：手册失效率涵盖所有失效模式。",
+ "Failures per hour of operation: the mean life is one over the rate.": "每运行小时的失效数：平均寿命为失效率的倒数。",
+ "Try it": "试用",
+ "What it needs before it gives a rate (its covariates). The same inputs appear wherever it’s used: Use as a model…, a prior in a fit, a position, an RBD block.": "给出失效率前需要哪些参数（协变量）。这些输入在作为模型使用、拟合先验、位置、RBD 模块时都相同。",
+ "Fixed by the design: material, geometry, finish, type, how many.": "由设计确定：材料、几何形状、表面处理、类型、数量。",
+ "Quality factor (πQ)": "质量系数（πQ）",
+ "Default 1 (no effect) · Handbook range 0.001 to 10 · must be more than 0": "默认 1（无影响）· 手册范围 0.001 到 10 · 必须大于 0",
+ "Where it works: temperature, contamination, humidity, vibration.": "工作环境：温度、污染、湿度、振动。",
+ "Environment (πE)": "环境系数（πE）",
+ "Needed: no default": "必填：无默认值",
+ "Needs these before it gives a rate:": "给出失效率前需要以下参数：",
+ "Environment is needed: there's no default.": "需要设置环境：没有默认值。",
+ "Source and licence": "来源与许可",
+ "Military Handbook: Reliability Prediction of Electronic Equipment": "军用手册：电子设备可靠性预计",
+ ", Section 10.1, Base Failure Rate": "，第 10.1 节，基础失效率",
+ "A handbook prediction model, not failures counted in service: never mix it with field data.": "这是手册预计模型，而不是实际使用中统计的失效：请勿与现场数据混用。",
+ "The handbook covers electronic parts only: it has no batteries and no mechanical parts.": "该手册仅涵盖电子零件：不包含电池和机械零件。",
+ "The models were last revised in 1995 and describe parts of that era; newer parts are often more reliable than the handbook predicts.": "这些模型最后修订于 1995 年，描述的是当时的零件；较新的零件通常比手册预计更可靠。",
+ "The handbook is guidance for comparing designs early, not a measure of how your equipment will fail.": "该手册用于早期设计方案对比，不能作为设备实际失效情况的度量。",
+ "The quality factor πQ (left out) runs from 0.001 to 10 for these parts.": "这些零件的质量系数 πQ（已省略）范围为 0.001 到 10。"
+});
+(function trimZhFinal8(){const s=window.__RELIAFY_ZH_EXTRA__||{},o={};for(const k of Object.keys(s)){const t=k.trim();if(t)o[t]=s[k];}window.__RELIAFY_ZH_EXTRA__=o;})();
+
+Object.assign(window.__RELIAFY_ZH_EXTRA__, {
+ "Pick a repairable fleet's event history, fit a growth model, then review and save.": "选择可修机群的事件历史，拟合增长模型，然后检查并保存。",
+ "No end of record is given, so each system's record will be taken to end at its last failure (failure-terminated), which makes failures look closer together at the end than they were if the test ran on. Enter when the test ended below, or map tr, the column that says how far each item's record goes, or add a row for each item's end of record, flagged 1 in c.": "未提供记录终点，因此各系统的记录将在其最后一次失效处结束（失效终止），这会使末期的失效看起来比实际测试继续运行时更密集。请在下方输入测试结束时间，或映射 tr（表示各项目记录延续到何处的列），或为各项目添加一条记录终点行，并在 c 中标记为 1。",
+ "When did the test end?": "试验何时结束？",
+ "The time the test or record stopped, for every system without an end of record of its own. Leave it empty if it stopped at the last failure.": "测试或记录停止的时间，适用于没有自身记录终点的所有系统。若停止于最后一次失效，则留空。",
+ "Which systems": "哪些系统",
+ "Only some": "部分系统",
+ "Every system fits one model to the whole fleet. Only some fits the chosen systems by themselves, for example one that fails more than the rest.": "全部系统会为整个机群拟合一个模型。“部分系统”则单独拟合所选系统，例如失效次数明显更多的系统。",
+ "Choose how repairs work, then the model to fit to the fleet's event history.": "选择维修方式，再选择拟合机群事件历史的模型。",
+ "Minimal repair": "最小维修",
+ "Imperfect repair": "不完全维修",
+ "Each repair puts the system back as it was just before the failure (as bad as old): the trend is in the failure rate over time.": "每次维修使系统恢复到失效前一刻的状态（修旧如旧）：趋势体现在失效率随时间的变化。",
+ "NHPP power-law (Crow-AMSAA) — the standard reliability-growth model. β below 1: failures come slower over time; above 1, faster.": "NHPP 幂律（Crow-AMSAA）——标准可靠性增长模型。β 小于 1 表示失效随时间变慢；大于 1 表示变快。",
+ "Columns with each failure's hours stopped and its cost: the Data tab then totals them for each system.": "记录每次失效停机小时数和成本的列：随后“数据”标签页会按系统汇总。",
+ "Downtime (hours)": "停机时间（小时）",
+ "Gaps in the records (optional)": "记录空档（可选）",
+ "Observation windows": "观测窗口",
+ "Type in observation windows instead": "改为输入观测窗口",
+ "Windows: when a system wasn't watched for a while (mothballed, records lost), give the periods it was. A system without one is watched from its start to its end of observation.": "窗口：当系统有一段时间未被观测（封存、记录丢失）时，请填写这些时间段。没有窗口的系统从开始观测到观测结束全程计入。",
+ "Fit Crow-AMSAA (NHPP)": "拟合 Crow-AMSAA（NHPP）",
+ "Pick the systems to fit, or choose Every system.": "选择要拟合的系统，或选择“全部系统”。",
+ "When the test ended, and its unit": "试验结束时间及其单位",
+ "When the test ended": "试验结束时间",
+ "Systems to fit": "待拟合系统",
+ "What is this growth model?": "这个增长模型是什么？",
+ "Downtime column": "停机时间列",
+ "Each window's start": "各窗口开始",
+ "Each window's end": "各窗口结束",
+ "Observation window start": "观测窗口开始",
+ "Non-repairable": "不可修模型",
+ "Repairable": "可修模型",
+ "Hours": "小时",
+ "Days": "天",
+ "Weeks": "周",
+ "Months": "月",
+ "Years": "年",
+ "minutes": "分钟",
+ "mins": "分钟",
+ "hrs": "小时"
+});
+(function trimZhFinal9(){const s=window.__RELIAFY_ZH_EXTRA__||{},o={};for(const k of Object.keys(s)){const t=k.trim();if(t)o[t]=s[k];}window.__RELIAFY_ZH_EXTRA__=o;})();
+(function hideAuxiliaryGuidePages(){
+  function pick(){
+    document.querySelectorAll('a[href^="/guides"]').forEach(function(a){a.style.display='none';});
+    document.querySelectorAll('button,a').forEach(function(el){
+      var t=(el.innerText||'').trim();
+      if(t==='阅读指南'||t==='指南与帮助'||t==='Read the guide'||t==='← Guides'||t==='Guides') el.style.display='none';
+    });
+  }
+  function guard(){
+    if(location.pathname==='/guides'||location.pathname.indexOf('/guides/')===0){ location.replace('/home'); }
+  }
+  function start(){ pick(); guard(); setInterval(pick,800); setInterval(guard,500); new MutationObserver(pick).observe(document.documentElement,{childList:true,subtree:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+
+Object.assign(window.__RELIAFY_ZH_EXTRA__, {
+ "None chosen yet.": "尚未选择。",
+ "None chosen yet": "尚未选择",
+ "Downtime and cost (optional)": "停机与成本（可选）",
+ "Start: none": "开始：无",
+ "End: none": "结束：无",
+ "columns: time · censored · covariates": "列：时间 · 删失 · 协变量",
+ "Handbook prediction model": "手册预计模型",
+ ": Any failure": ": 任意失效",
+ "Any failure": "任意失效"
+});
+(function trimZhFinal10(){const s=window.__RELIAFY_ZH_EXTRA__||{},o={};for(const k of Object.keys(s)){const t=k.trim();if(t)o[t]=s[k];}window.__RELIAFY_ZH_EXTRA__=o;})();
