@@ -1,0 +1,1 @@
+function e(n,i){const t=String(n??""),r=String(i??"").trim();return!r||t.includes(`(${r})`)||t.trim()===r?t:`${t} (${r})`}function u(n){return e((n==null?void 0:n.label)||(n==null?void 0:n.column)||"",n==null?void 0:n.unit)}export{u as s,e as w};

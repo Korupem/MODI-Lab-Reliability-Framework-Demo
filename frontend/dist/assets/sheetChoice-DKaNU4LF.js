@@ -1,0 +1,1 @@
+const s=new Map;function a(e){return e?`${e.name||""}|${e.size??""}|${e.lastModified??""}`:""}function u(e,n){const t=a(e);!t||!n||(s.has(t)||s.set(t,new Set),s.get(t).add(n))}const i=e=>s.get(a(e))||new Set;function c(e,n=new Set){const t=e||[],o=t.filter(r=>r.rows>0);return o.find(r=>!n.has(r.name))||o[0]||t[0]||null}export{c as n,u as r,i as u};

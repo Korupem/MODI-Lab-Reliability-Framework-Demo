@@ -1,0 +1,396 @@
+"""Degradation analysis: fit population degradation models and predict when
+tracked items cross a failure threshold (remaining useful life).
+
+Wraps :mod:`surpyval.degradation`. A *degradation model* is fitted from
+long-format measurement histories — many items, each measured over time — plus
+a failure threshold. The fit yields per-item degradation paths, pseudo failure
+times (and a life distribution fitted to them), and population parameters that
+act as the Bayesian prior when predicting for new items.
+
+Like the life-model fits in :mod:`backend.fitting`, fitted SurPyval objects
+can't be pickled, so live models are kept in a bounded in-memory store and
+re-fitted on demand from the stored dataset + spec by the service layer.
+"""
+
+from __future__ import annotations
+
+import uuid
+from collections import OrderedDict
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
+
+from backend.fitting import DISTRIBUTIONS, FitError, _json_safe, surpyval_unit
+from backend.services.method_labels import hides_solver_names, note_fit
+from backend.units import canonical_unit
+from surpyval.degradation import PATH_MODELS as _SURPYVAL_PATHS
+from surpyval.degradation import DegradationAnalysis
+from backend.errors import client_message
+
+# Path-model registry for the API/UI (display names from surpyval instances).
+PATH_MODELS = {name: {"id": name, "name": pm.name} for name, pm in _SURPYVAL_PATHS.items()}
+PATH_CHOICES = ["best", *PATH_MODELS.keys()]
+
+POPULATION_METHODS = ["moments", "reml"]
+
+# In-memory store of live (fitted) degradation models, so tracked-item
+# predictions don't re-fit on every call. Bounded; rebuilt on a miss.
+_DEG_STORE: "OrderedDict[str, object]" = OrderedDict()
+_DEG_STORE_MAX = 64
+
+# Monte-Carlo samples for Bayesian RUL prediction. Fixed seed so recomputing a
+# prediction for identical inputs yields identical output (stable caching).
+_RUL_SAMPLES = 4000
+_RUL_SEED = 0
+
+
+def store_live(model) -> str:
+    cache_id = uuid.uuid4().hex
+    _DEG_STORE[cache_id] = model
+    while len(_DEG_STORE) > _DEG_STORE_MAX:
+        _DEG_STORE.popitem(last=False)
+    return cache_id
+
+
+def get_live(cache_id: str):
+    return _DEG_STORE.get(cache_id)
+
+
+def serialize_live(cache_id: str) -> dict | None:
+    """Serialise a stored live degradation model for persistence (rehydrated
+    without re-fitting). ``None`` if there's nothing to serialise."""
+    m = _DEG_STORE.get(cache_id)
+    if m is None or not hasattr(m, "to_dict"):
+        return None
+    try:
+        return {"model": m.to_dict()}
+    except Exception:  # noqa: BLE001 - never block a save on serialisation
+        return None
+
+
+def restore_live(serialized: dict) -> str:
+    """Rehydrate a serialised degradation model into the store; returns a cache id."""
+    import surpyval
+
+    return store_live(surpyval.from_dict(serialized["model"]))
+
+
+def build_inputs(df: pd.DataFrame, mapping: dict) -> tuple:
+    """Extract (x, y, i) long-format arrays from a DataFrame via the column
+    mapping ``{"i": <item col>, "x": <time col>, "y": <measurement col>}``."""
+    for key in ("i", "x", "y"):
+        col = mapping.get(key)
+        if not col:
+            raise FitError(f"Column mapping is missing '{key}'.")
+        if col not in df.columns:
+            raise FitError(f"Column '{col}' is not in the dataset.")
+    if len({mapping["i"], mapping["x"], mapping["y"]}) != 3:
+        raise FitError("Item, time, and measurement must be three different columns.")
+
+    x = pd.to_numeric(df[mapping["x"]], errors="coerce")
+    y = pd.to_numeric(df[mapping["y"]], errors="coerce")
+    i = df[mapping["i"]].astype(str)
+    keep = x.notna() & y.notna() & i.notna()
+    if not keep.any():
+        raise FitError("No usable rows: time and measurement must be numeric.")
+    return (
+        x[keep].to_numpy(dtype=float),
+        y[keep].to_numpy(dtype=float),
+        i[keep].to_numpy(),
+    )
+
+
+@hides_solver_names
+def fit(
+    df: pd.DataFrame,
+    mapping: dict,
+    threshold: float,
+    path: str = "best",
+    distribution_id: str = "weibull",
+    population_method: str = "moments",
+    unit: str = "",
+    measurement_unit: str = "",
+) -> tuple[dict, str]:
+    """Fit a degradation model and build the JSON-safe results payload.
+
+    Returns ``(payload, cache_id)`` where ``cache_id`` addresses the live model
+    in the in-memory store (for tracked-item predictions).
+    """
+    if path not in PATH_CHOICES:
+        raise FitError(f"Unknown path model '{path}'. Choose one of: {', '.join(PATH_CHOICES)}.")
+    if distribution_id not in DISTRIBUTIONS:
+        raise FitError(f"Unknown life distribution '{distribution_id}'.")
+    if population_method not in POPULATION_METHODS:
+        raise FitError(f"population_method must be one of: {', '.join(POPULATION_METHODS)}.")
+    try:
+        threshold = float(threshold)
+    except (TypeError, ValueError):
+        raise FitError("Threshold must be a number.")
+    if not np.isfinite(threshold):
+        raise FitError("Threshold must be finite.")
+
+    x, y, i = build_inputs(df, mapping)
+
+    try:
+        model = note_fit(DegradationAnalysis.fit(
+            x,
+            y,
+            i,
+            threshold=threshold,
+            path=path,
+            distribution=DISTRIBUTIONS[distribution_id]["dist"],
+            population_method=population_method,
+            unit=surpyval_unit(unit),  # the time unit; the measurement's is the payload's own
+        ))
+    except FitError:
+        raise
+    except Exception as exc:  # noqa: BLE001 - surface SurPyval's message
+        raise FitError(str(exc)) from exc
+
+    payload = _build_payload(model, distribution_id, unit, measurement_unit)
+    return payload, store_live(model)
+
+
+_DEFAULT_ALPHA = 0.10  # 90% two-stage confidence band by default
+LIFE_LEVEL_ALPHA = 0.10  # the B-lives' lower bounds: 90% one-sided (backend.levels)
+
+
+def _col(a) -> list:
+    return [None if not np.isfinite(v) else float(v) for v in np.asarray(a, dtype=float)]
+
+
+# Where the reliability is this close to 1 its bounds are rounding noise: the
+# delta method's link (log(-log R) and the like) of 1 - 1e-15 swings wildly,
+# and a lognormal life's far left tail once read "90% band 6,000-41,900 km"
+# off one such grid point.
+_SF_NOISE = 1e-9
+
+
+def _steady_bound(sf, bound, *, lower: bool) -> np.ndarray:
+    """A reliability bound with its rounding noise taken out: equal to the
+    reliability where that is within ``_SF_NOISE`` of 1, and never rising
+    with time (a lower bound takes the largest value at any later time, an
+    upper bound the smallest at any earlier one), as the true bound can't."""
+    b = np.asarray(bound, dtype=float).copy()
+    s = np.asarray(sf, dtype=float)
+    flat = np.isfinite(s) & (1.0 - s < _SF_NOISE)
+    b[flat] = s[flat]
+    if lower:
+        return np.fmax.accumulate(b[::-1])[::-1]
+    return np.fmin.accumulate(b)
+
+
+def reliability_curves(model, alpha_ci: float = _DEFAULT_ALPHA) -> dict | None:
+    """Population reliability curve (sf) with SurPyval's two-stage confidence
+    bounds. Returns ``{x, sf, lower, upper, alpha_ci}`` or ``None``; plus
+    ``life_lower``, the reliability's one-sided 90% lower bound (``life_level``),
+    whatever ``alpha_ci``: the B-lives' and the design life's lower bounds are
+    read off it, by the rule for life bounds (90% one-sided, backend.levels)."""
+    try:
+        life = model.life_model
+        t_hi = float(life.qf(0.99))
+        if not (np.isfinite(t_hi) and t_hi > 0):
+            return None
+        grid = np.linspace(0.0, t_hi, 200)
+        sf = np.asarray(model.sf(grid), dtype=float)
+        out = {"x": grid.tolist(), "sf": _col(sf), "alpha_ci": float(alpha_ci)}
+        try:
+            cb = np.asarray(model.cb(grid, on="sf", alpha_ci=float(alpha_ci), bound="two-sided"), dtype=float)
+            if cb.ndim == 2 and cb.shape[1] == 2:
+                out["lower"] = _col(_steady_bound(sf, cb[:, 0], lower=True))
+                out["upper"] = _col(_steady_bound(sf, cb[:, 1], lower=False))
+        except Exception:  # pragma: no cover - bounds are optional
+            pass
+        try:
+            lo = np.asarray(model.cb(grid, on="sf", alpha_ci=LIFE_LEVEL_ALPHA, bound="lower"), dtype=float).ravel()
+            if lo.size == grid.size:
+                out["life_lower"] = _col(_steady_bound(sf, lo, lower=True))
+                out["life_level"] = 1.0 - LIFE_LEVEL_ALPHA
+        except Exception:  # pragma: no cover - bounds are optional
+            pass
+        return out
+    except Exception:  # pragma: no cover - defensive; curves are optional
+        return None
+
+
+def _build_payload(model, distribution_id: str, unit: str, measurement_unit: str) -> dict:
+    units_payload = []
+    for idx, u in enumerate(model.units):
+        mask = model.i == u
+        ux = np.asarray(model.x[mask], dtype=float)
+        uy = np.asarray(model.y[mask], dtype=float)
+        pft = float(model.pseudo_failure_times[idx])
+        censored = bool(model.c[idx])
+        # Fitted path drawn from first measurement out to the (pseudo) failure
+        # time so the crossing is visible; censored paths extend 20% past data.
+        hi = pft if np.isfinite(pft) else float(ux.max()) * 1.2
+        grid = np.linspace(float(ux.min()), max(hi, float(ux.max())), 100)
+        line = np.asarray(model.path(grid, u), dtype=float)
+        # Each reading less the item's fitted path at its time (the
+        # Diagnostics tab's "do the readings scatter evenly about each path?").
+        resid = uy - np.asarray(model.path(ux, u), dtype=float)
+        units_payload.append({
+            "id": str(u),
+            "scatter": {"x": ux.tolist(), "y": uy.tolist()},
+            "line": {"x": grid.tolist(), "y": line.tolist()},
+            "residuals": _col(resid),
+            "pseudo_failure_time": pft,
+            "censored": censored,
+        })
+
+    selection = None
+    if getattr(model, "path_selection", None):
+        def _path_id(display_name: str) -> str:
+            return next(
+                (k for k, v in _SURPYVAL_PATHS.items() if v.name == display_name),
+                display_name.lower(),
+            )
+
+        selection = sorted(
+            (
+                {"id": _path_id(name), "name": name, "aicc": float(score)}
+                for name, score in model.path_selection.items()
+            ),
+            key=lambda r: (not np.isfinite(r["aicc"]), r["aicc"]),
+        )
+
+    life = model.life_model
+    life_params = [
+        {"name": n, "value": float(v)}
+        for n, v in zip(life.dist.parameter_names, np.atleast_1d(life.params))
+    ]
+    # Population reliability curve with two-stage confidence bounds.
+    curves = reliability_curves(model)
+    try:
+        mean_life = float(life.mean())
+    except Exception:  # pragma: no cover - defensive
+        mean_life = None
+
+    payload = {
+        "kind": "degradation",
+        "threshold": float(model.threshold),
+        "unit": canonical_unit(unit),
+        "measurement_unit": (measurement_unit or "").strip(),
+        "n_units": int(len(model.units)),
+        "n_measurements": int(len(model.x)),
+        "path_model": {
+            "id": next(
+                (k for k, v in _SURPYVAL_PATHS.items() if v.name == model.path_model.name),
+                model.path_model.name.lower(),
+            ),
+            "name": model.path_model.name,
+            "n_params": int(model.path_params.shape[1]),
+            "param_names": [str(n) for n in getattr(model.path_model, "parameter_names", [])],
+        },
+        "path_selection": selection,
+        "population_method": model.population_method,
+        "measurement_var": float(model.measurement_var),
+        "path_param_mean": np.asarray(model.path_param_mean, dtype=float).tolist(),
+        "units": units_payload,
+        "life_model": {
+            "distribution": DISTRIBUTIONS[distribution_id]["name"],
+            "distribution_id": distribution_id,
+            "params": life_params,
+            "mean": mean_life,
+            "curves": curves,
+        },
+    }
+    return _json_safe(payload)
+
+
+# A tracked item's stored prediction: a two-sided 80% interval, whose lower end is the 90%
+# one-sided lower bound on its crossing time and life left (the rule for life bounds: 90%,
+# one-sided, a lower bound on life).
+LIFE_ALPHA_CI = 0.20
+
+
+def predict_item(model, t, y, alpha_ci: float = LIFE_ALPHA_CI) -> dict:
+    """Predict threshold crossing for one tracked item's measurements.
+
+    ``alpha_ci`` sets the two-sided credible-interval width (0.20 → 80%, so
+    its lower end is a one-sided 90% lower bound). Returns a
+    JSON-safe blob for caching on the item document. Never raises for
+    prediction problems — degraded results carry ``method: "point"`` (no
+    measurement noise → no Bayesian posterior) or ``"error"`` (e.g. too few
+    measurements for the path form) so a measurement is never lost.
+    """
+    t = np.asarray(t, dtype=float)
+    y = np.asarray(y, dtype=float)
+    alpha_ci = float(alpha_ci)
+    base = {
+        "predicted_at": datetime.now(timezone.utc).isoformat(),
+        "n_measurements": int(len(t)),
+        "last_t": float(t.max()) if len(t) else None,
+    }
+
+    try:
+        pred = model.predict_rul(
+            t, y, alpha_ci=alpha_ci, n_samples=_RUL_SAMPLES, random_state=_RUL_SEED
+        )
+        lo, hi = pred.failure_time_interval
+        rlo, rhi = pred.rul_interval
+        return _json_safe({
+            **base,
+            "method": "bayesian",
+            "alpha_ci": alpha_ci,
+            "failure_time": float(pred.failure_time),
+            "failure_time_interval": [float(lo), float(hi)],
+            "rul": float(pred.rul),
+            "rul_interval": [float(rlo), float(rhi)],
+            "prob_failed": float(pred.prob_failed),
+            "prob_never_fails": float(pred.prob_never_fails),
+            "projection": _projection(model, pred.posterior_mean, t, pred),
+        })
+    except Exception:  # noqa: BLE001 - fall back to the point estimate
+        pass
+
+    try:
+        ft = float(model.predict_failure_time(t, y))
+        rul = float(model.predict_remaining_life(t, y))
+        return _json_safe({
+            **base,
+            "method": "point",
+            "failure_time": ft,
+            "failure_time_interval": None,
+            "rul": rul,
+            "rul_interval": None,
+            "prob_failed": None,
+            "prob_never_fails": None,
+            "projection": None,
+        })
+    except Exception as exc:  # noqa: BLE001
+        return _json_safe({
+            **base,
+            "method": "error",
+            "detail": client_message(exc),
+        })
+
+
+def _projection(model, theta, t, pred) -> dict | None:
+    """Projected degradation path for the item chart: the path model at the
+    posterior-mean parameters, out past the credible interval, with a 90%
+    credible band from the posterior parameter covariance (delta method via
+    the path jacobian)."""
+    try:
+        lo, hi = pred.failure_time_interval
+        end = hi if np.isfinite(hi) else (pred.failure_time if np.isfinite(pred.failure_time) else None)
+        if end is None or not np.isfinite(end):
+            end = float(np.max(t)) * 1.5
+        end = max(float(end) * 1.1, float(np.max(t)) * 1.05)
+        grid = np.linspace(0.0, end, 120)
+        theta = np.asarray(theta, dtype=float)
+        vals = np.asarray(model.path_model.path(grid, *theta), dtype=float)
+        out = {"x": grid.tolist(), "y": vals.tolist()}
+        try:
+            J = np.asarray(model.path_model.jacobian(grid, *theta), dtype=float)
+            cov = np.asarray(pred.posterior_cov, dtype=float)
+            se = np.sqrt(np.maximum(np.einsum("ij,jk,ik->i", J, cov, J), 0.0))
+            z = 1.6448536269514722  # 90% two-sided (the rule for bounds other than life's)
+            out["lo"] = (vals - z * se).tolist()
+            out["hi"] = (vals + z * se).tolist()
+        except Exception:  # pragma: no cover - band is optional
+            pass
+        return out
+    except Exception:  # pragma: no cover - projection is cosmetic
+        return None

@@ -1,0 +1,79 @@
+# The packages the backend needs, by hand. Builds (Dockerfile, CI) install
+# requirements.lock instead: every package at an exact version with hashes.
+# After changing this file, run tools/lock_requirements.sh and commit both.
+fastapi
+uvicorn[standard]
+python-multipart
+pandas
+numpy
+# SurPyval from PyPI, pinned to the version the RePyability below targets
+# (each tagged release is published to PyPI from its tag).
+surpyval==0.29
+# RePyability is installed --no-deps in the Dockerfile (and CI), pinned to a
+# git commit (tag v0.20, which requires SurPyval 0.29), so the SurPyval
+# pin above stays authoritative: it declares surpyval>=0.29 (uncapped), but
+# --no-deps also stops pip re-resolving it to a newer surpyval. backend/tests/test_rbd_analysis.py exercises the pairing,
+# so a real break would fail the suite rather than reach production.
+# RePyability's runtime deps (numpy/scipy via surpyval, networkx, tqdm) are
+# provided explicitly here.
+# Transitive deps not declared by the above / for the --no-deps repyability:
+joblib
+dd
+tqdm
+networkx>=3.0
+pydantic
+pymongo
+mongomock
+firebase-admin
+# AES-GCM for the OAuth refresh grace window (backend/services/oauth.py).
+# Already installed with firebase-admin (PyJWT[crypto]); named here because
+# the backend imports it directly.
+cryptography
+stripe
+httpx
+# Safe XML parsing for uploaded Open-PSA fault trees (no entity expansion,
+# no external entities / DTD fetching) — backend/services/rbd_import/openpsa.py.
+defusedxml==0.7.1
+# Renders the "What's new" update emails (backend/scripts/send_update.py).
+markdown
+# Calendar rules for maintenance tasks (backend/maintenance/schedule.py:
+# the iCalendar standard's recurrences). Already installed with pandas; named
+# because the app imports it.
+python-dateutil>=2.8.2
+# Managed Agents live in the beta namespace (beta.agents/environments/sessions);
+# event-delta streaming (for our SSE) landed in 0.115.0. Pinned for reproducible
+# builds against the still-evolving Managed Agents beta API.
+anthropic==0.117.0
+# The MCP server at /mcp (backend/mcp_server.py): MCPServer + the stateless
+# Streamable HTTP transport. Pinned — the 2.x SDK is young and moves quickly.
+mcp==2.2.0
+# BlockSim project import (backend/services/rbd_import/blocksim.py): a pure-Python
+# Microsoft Access (Jet) reader, Apache-2.0. Pinned because the importer subclasses
+# its internals to read from memory with bounded page walks. Pulls construct and
+# tabulate (both MIT).
+access-parser==0.0.6
+# Excel (.xlsx) import for datasets, RCM worksheets and RBD templates
+# (backend/services/excel.py). MIT. Read-only, values-only; parses the XML
+# with defusedxml (above) when it's installed.
+openpyxl==3.1.5
+# Covariate schedules typed as an expression in t on RBD blocks (#52;
+# backend/services/tvc_expression.py): the base evaluator only, locked down
+# further there. MIT. Pinned: the sandbox relies on its node handlers.
+simpleeval==1.0.8
+# Photos in 可靠性框架 Maintenance: cleaned and re-encoded (backend/maintenance/photos.py).
+pillow>=10.0
+# HEIC/HEIF photos (an iPhone's default), decoded to JPEG on arrival. pi-heif
+# is the decode-only build of pillow-heif (BSD-3-Clause): its wheels bundle
+# libheif and libde265 (both LGPL-3.0) and, unlike pillow-heif's, no x265
+# encoder (GPL). Binary wheels for Linux x86_64 and macOS arm64: no system
+# libraries needed. The tests encode their HEIC fixture with pillow-heif, a
+# test-only install (CI, CONTRIBUTING.md), never in the image.
+pi-heif
+# Time zone rules for workspaces' calendar days (backend/services/time_zones.py):
+# zoneinfo reads them from here when the image has no system tz database (the
+# slim base image may not).
+tzdata
+# The maintenance graph in Neo4j (backend/maintenance/neo4j_store.py, mirror.py,
+# graph_query.py): the official driver, Apache-2.0. Only used when NEO4J_URI is
+# set and MAINTENANCE_GRAPH or MAINTENANCE_GRAPH_MIRROR asks for it.
+neo4j

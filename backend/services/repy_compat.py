@@ -1,0 +1,179 @@
+"""The few RePyability internals 可靠性框架 reaches into, in one place.
+
+RePyability's public API covers almost everything the app does. A handful of
+features need a private helper (a repairable diagram's long-run actions per
+component, the jobs its crews serve, a raw run of simulations, ...). Those
+helpers move between releases: 0.14 split ``RepairableRBD`` into modules by
+analysis, so its private methods became module functions taking the diagram.
+Every call site imports them from here, so the next move is one edit, and
+``backend/tests/test_repy_compat.py`` fails at once if one goes missing.
+
+Code that "Download as Python" copies into its scripts can't import this
+module, so it imports RePyability itself (``rbd_ccf``'s common-cause checks);
+the test covers those names too.
+"""
+from __future__ import annotations
+
+from typing import Any, Optional
+
+
+def node_actions(rbd, node, availability: float) -> tuple[float, float]:
+    """A repairable component's corrective and preventive actions per unit
+    time in the long run, ``availability`` being its long-run availability."""
+    from repyability.rbd._costs import _node_actions
+
+    return _node_actions(rbd, node, availability)
+
+
+def voting_nodes(rbd) -> frozenset:
+    """The ids of a diagram's voting (k-out-of-n) nodes: they are no blocks,
+    and the allocation methods hold them perfect."""
+    return rbd._junctions()
+
+
+def crew_served(rbd) -> list:
+    """The jobs a repairable diagram's repair crews work on: its own
+    components (not a nested diagram's) and each unit of a standby group."""
+    from repyability.rbd._crews import _crew_served
+
+    return _crew_served(rbd)
+
+
+def run_simulations(rbd, *args, **kwargs):
+    """A raw run of a repairable diagram's simulations, returning its tally
+    (the arguments are RePyability's ``_run_alone``'s)."""
+    from repyability.rbd._event_loop import _run
+
+    return _run(rbd, *args, **kwargs)
+
+
+def entropy_of(seed) -> int:
+    """The entropy RePyability seeds a run's streams from, given its seed."""
+    from repyability.rbd import _streams
+
+    return _streams.entropy_of(seed)
+
+
+def modular_reduction():
+    """RePyability's modular-reduction class and its sink marker,
+    ``(_Reduction, _SINK)``."""
+    from repyability.rbd.modular import _SINK, _Reduction
+
+    return _Reduction, _SINK
+
+
+def parametric_spec(model) -> Optional[Any]:
+    """A parametric life or repair model's parameters, or None where it has
+    none RePyability can rebuild (a nested diagram, a non-parametric fit, a
+    name, ...).
+
+    The result has ``cls``, ``params``, ``names``, ``extras`` and ``bounds``
+    and ``build(values)`` rebuilds the model. Since 0.14 ``params`` and
+    ``names`` also carry the shares a limited-failure-population or
+    zero-inflated model has (``lfp_p``, ``f0``), so rebuild with ``build``,
+    never ``cls.from_params(params, **extras)``.
+    """
+    from repyability.rbd._model_utils import parametric_spec as _spec
+
+    if model is None or isinstance(model, str):
+        return None
+    try:
+        return _spec(model)
+    except Exception:  # noqa: BLE001 - not a model RePyability rebuilds
+        return None
+
+
+def chain_probabilities(rbd, working_nodes, broken_nodes):
+    """With limited repair crews: ``(availability of every node in each state
+    of the crews' Markov chain, the states' long-run probabilities)``."""
+    from repyability.rbd._crews import _chain_probabilities
+
+    return _chain_probabilities(rbd, working_nodes, broken_nodes)
+
+
+def long_run_node_availability(rbd, working_nodes=(), broken_nodes=()) -> dict:
+    """Each node's long-run availability with the pinned nodes forced (from
+    the crews' Markov chain when limited crews couple the blocks), as the
+    exact cost breakdown takes them."""
+    import numpy as np
+
+    working, broken = set(working_nodes or ()), set(broken_nodes or ())
+    if rbd._crews_couple():
+        probabilities, weights = chain_probabilities(rbd, working, broken)
+        return {n: float(weights @ probabilities[n]) for n in rbd.nodes}
+    probs = rbd._probabilities_with_overrides(rbd.node_availability(), working, broken)
+    return {n: float(np.atleast_1d(np.asarray(v, dtype=float))[0]) for n, v in probs.items()}
+
+
+def block_cycle(rbd, node):
+    """A block-replaced (or replaced-on-condition) component's renewal cycle."""
+    from repyability.rbd._long_run import _block_cycle
+
+    return _block_cycle(rbd, node)
+
+
+def fault_tree_conditioned(tree, t):
+    """``(top, occurred, not_occurred)`` for a fault tree at ``t``: the top
+    event's probability, and for each event the top event's probability given
+    that it has occurred and given that it has not (arrays over the times).
+
+    0.14 put the probability the top event has not occurred first and the
+    events' probabilities after (7 values where 0.13 gave 5), so the app's
+    old unpacking failed and its importance was lost without a word. Any
+    other shape raises here.
+    """
+    out = tree._conditioned(t)
+    if len(out) == 7:  # works, top, occurred, not_occurred, p, q, shape
+        _, top, occurred, not_occurred, _, _, _ = out
+    else:
+        raise TypeError(f"FaultTree._conditioned returned {len(out)} values; expected 5 or 7")
+    if not isinstance(occurred, dict) or not isinstance(not_occurred, dict):
+        raise TypeError("FaultTree._conditioned: unexpected result")
+    return top, occurred, not_occurred
+
+
+_PLAN_SUPPORTS: Optional[dict] = None
+
+
+def plan_supports() -> dict:
+    """What the installed RePyability takes in a repairable diagram's maintenance plan, found by
+    capability (not by version: ``dev`` builds keep the last release's version string):
+    ``restoration`` (Kijima restoration on a preventive task, with ``replace_every`` and
+    ``replacement_cost``) and ``shutdowns`` (``RepairableRBD(shutdowns=...)`` with tasks bound
+    to a shut and ``older_than``)."""
+    global _PLAN_SUPPORTS
+    if _PLAN_SUPPORTS is None:
+        try:
+            from repyability.rbd import _spec
+
+            restoration = hasattr(_spec, "_validate_restoration")
+        except ImportError:
+            restoration = False
+        try:
+            from repyability.rbd.repairable_rbd import RepairableRBD
+
+            shutdowns = hasattr(RepairableRBD, "SHUTDOWN_KEYS")
+        except ImportError:
+            shutdowns = False
+        _PLAN_SUPPORTS = {"restoration": restoration, "shutdowns": shutdowns}
+    return dict(_PLAN_SUPPORTS)
+
+
+_USAGE_BLOCKS: Optional[bool] = None
+
+
+def native_usage_blocks() -> bool:
+    """Whether the installed RePyability takes SurPyval's life at a usage rate
+    (``EquivalenceModel.at_usage(rate)``, a ``LifeAtUsage``) as a block's life in every
+    diagram, saves it and offers its rate as a lever (RePyability 0.19.1). Found by
+    capability, as :func:`plan_supports` is. Without it a two-clock block is refused,
+    saying which RePyability it needs (``rbd_two_clocks``)."""
+    global _USAGE_BLOCKS
+    if _USAGE_BLOCKS is None:
+        try:
+            from repyability.rbd import _usage
+
+            _USAGE_BLOCKS = hasattr(_usage, "first_clock_life") and hasattr(_usage, "to_dict")
+        except ImportError:
+            _USAGE_BLOCKS = False
+    return _USAGE_BLOCKS

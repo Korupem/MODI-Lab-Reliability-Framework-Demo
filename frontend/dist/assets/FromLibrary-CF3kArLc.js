@@ -1,0 +1,1 @@
+import{j as a,v as n,aD as s}from"./index-rPgknRj-.js";function l({from:r,className:i=""}){return r!=null&&r.library_id?a.jsxs("p",{className:"from-library"+(i?` ${i}`:""),children:["From the library ",a.jsx(n,{to:s(r.library_id),children:r.library_name||"a library"}),r.version?` (version ${r.version})`:""]}):null}export{l as F};

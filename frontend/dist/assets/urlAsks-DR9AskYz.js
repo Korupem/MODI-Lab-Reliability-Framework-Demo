@@ -1,0 +1,1 @@
+function t(){return typeof window<"u"&&window.location?window.location.search:""}function i(u,e=t()){const n=new URLSearchParams(e||"").get(u);return n==null||n===""?null:n}function c(u,e=t()){const n=i(u,e);return n!=null&&Number(n)>0&&Number.isFinite(Number(n))?n:null}function l(u,e,n=null,r=t()){const o=i(u,r);return o!=null&&e.includes(o)?o:n}export{l as c,c as p,i as u};

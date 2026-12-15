@@ -1,0 +1,1 @@
+function o(t,e){return n=>{if(n&&(n.metaKey||n.ctrlKey||n.button===1)){window.open(e,"_blank","noopener");return}typeof window<"u"&&window.getSelection&&String(window.getSelection()).length>0||t(e)}}export{o as r};

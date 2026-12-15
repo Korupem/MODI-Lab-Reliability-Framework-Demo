@@ -1,0 +1,1 @@
+import{bf as n,bm as l}from"./index-rPgknRj-.js";function f({name:e,missing:t=[],unit:r}){return String(e||"").trim()?t.length?`Enter ${t.length===1?t[0]:`${t.slice(0,-1).join(", ")} and ${t.at(-1)}`} (${t.length===1?"a number":"numbers"}).`:n(r)?null:l:"Name the model first."}export{f as w};

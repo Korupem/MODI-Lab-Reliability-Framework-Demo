@@ -1,0 +1,1 @@
+function r(t){const i=(t==null?void 0:t.choice)||"";return i.startsWith("id:")?{failure_mode_id:i.slice(3),failure_mode_text:null}:{failure_mode_id:null,failure_mode_text:(i.startsWith("text:")?i.slice(5):i==="new"&&t.typed||"").trim()||null}}function o(t){return(t==null?void 0:t.choice)!=="new"||!!(t.typed||"").trim()}export{r as a,o as f};
