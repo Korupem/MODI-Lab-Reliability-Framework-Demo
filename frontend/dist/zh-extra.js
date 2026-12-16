@@ -3739,5 +3739,78 @@ Object.assign(window.__RELIAFY_ZH_EXTRA__, {
  "Every": "每种"
 });})();
 
+
+/* modi-extra-1217 */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "Take the tour": "开始导览",
+ "Skip": "跳过",
+ "Back": "上一步",
+ "Next": "下一步",
+ "of": "/",
+ "Build a block diagram": "构建可靠性框图",
+ "Fit a model": "拟合模型",
+ "Optimal replacement": "最优更换",
+ "A fleet forecast": "设备群预测",
+ "This is the bearing sample, read as it was saved: 30 failure times in hours, and with no column for units still running, every row counts as a failure.": "这是按保存方式读取的轴承样本：30 个以小时计的失效时间；由于没有仍在运行的单元标记列，每一行都按失效处理。",
+ "Weibull suits wear-out data like this, and Fit estimates its shape and scale from the 30 times.": "威布尔分布适合这类耗损失效数据，“拟合”会从这 30 个时间估计其形状和尺度参数。",
+ "The answer: a shape β above 1 means failures rise with age; name the model and save it to use in Strategy and Forecasts.": "结果：形状参数 β 大于 1 表示失效率随役龄上升；给模型命名并保存，即可在策略和预测中使用。",
+ "To fit your own data, press Back until you reach the first step, then choose Upload a file (or Paste failure times).": "要拟合自己的数据，请按“上一步”回到第一步，然后选择“上传文件”（或“粘贴故障时间”）。",
+ "Start from a non-repairable model: here, the bearing sample's Weibull fit.": "从不可修模型开始：这里是轴承样本的威布尔拟合模型。",
+ "Then what each event costs: 200 to replace a bearing on schedule, 1,500 when one fails in service.": "再填写每种事件的成本：按计划更换一个轴承 200，运行中失效更换 1,500。",
+ "Compute finds the replacement age with the lowest long-run cost per hour.": "点击“计算”会找出长期每小时成本最低的更换役龄。",
+ "The answer: the age to replace at and what it saves against running to failure; save it to cite as evidence in your RCM.": "结果：应更换的役龄，以及相对运行到失效节省的成本；保存后可作为 RCM 决策的证据引用。",
+ "A controller in series with two pumps in parallel: the system runs while the controller and either pump work.": "控制器与两台并联泵串联：只要控制器和任意一台泵正常工作，系统就能运行。",
+ "Add a block here, or right-click the canvas, then drag from one block's edge to the next to wire it in.": "在此添加模块，或右键点击画布；然后从一个模块的边缘拖到下一个模块即可连线。",
+ "The Calculator works out the whole system from its blocks.": "计算器会根据各模块推算出整个系统的指标。",
+ "Calculate gives the system's reliability over time and its mean life; Done runs it for this diagram.": "点击“计算”可得到系统随时间的可靠度和平均寿命；点击“完成”则对本框图执行计算。",
+ "A forecast runs every item in a fleet against one non-repairable model, here the bearing Weibull.": "预测会让设备群中的每个项目都按同一个不可修模型计算，这里是轴承的威布尔模型。",
+ "It assumes how much each item is used a month and how far ahead to look.": "这里假设每个项目每月的使用量，以及预测的时间范围。",
+ "The answer: how many failures to expect over the horizon, replacements failing again included, with a likely range.": "结果：预测期内的预期故障数（包含更换件再次失效），并给出可能范围。",
+ "Each item's use so far sets its share; add your own items, or send usage over the API to keep the forecast current.": "每个项目目前的使用量决定其占比；可以添加自己的项目，或通过 API 上报使用量以保持预测更新。",
+ "Two failure modes — a mixture, e.g. early failures and wear-out": "两种故障模式 — 混合模型，例如早期失效和耗损失效",
+ "Two failure modes": "两种故障模式",
+ "— a mixture, e.g. early failures and wear-out": "— 混合模型，例如早期失效和耗损失效",
+ "What it delivers while it works, for the production availability. Blocks in series pass the least of their capacities; blocks in parallel add up. Leave it empty for a block that limits nothing.": "它工作时能提供多少产能，用于评估生产可用度。串联模块取各模块产能的最小值；并联模块产能相加。若模块不限制产能，请留空。",
+ "One value": "单一值",
+ "Share of up time (%)": "可用时间占比（%）",
+ "Add a level": "添加一个等级",
+ "Capacity": "容量",
+ "range": "范围",
+ "once": "一次",
+ "per failure": "每次故障",
+ "(Settings › Currency), all optional. A per-failure cost can be a range.": "（设置 › 货币），均为可选。单次故障成本可以是一个范围。",
+ "For structure such as a frame, a base or a housing: it needs no life model or repair time, and the system never fails or goes down because of it.": "用于机架、底座或外壳等结构件：不需要寿命模型或维修时间，系统不会因它而失效或停机。",
+ "One unit of a condition and life model (remaining life from its readings)": "状态与寿命模型中的一个单元（根据读数计算剩余寿命）",
+ "Some units fail early (a weak batch, say) and the rest wear out: two failure modes, each with its own life.": "部分单元早期失效（例如弱批次），其余随时间耗损：两种故障模式各有自己的寿命分布。",
+ "Parts swapped much faster than the timescale you're studying, or no repair-time data: the block still fails and costs, but is never down.": "如果零件更换远快于研究的时间尺度，或没有维修时间数据：模块仍会失效并产生成本，但从不宕机。",
+ "Save this block and edit its planned work and how much of the time it runs in the Maintenance plan, under the diagram": "保存此模块后，可在框图下方的维修计划中编辑其计划工作和运行时间占比",
+ "Finish the block first (it needs a failure model and a repair time)": "请先完成模块设置（需要失效模型和维修时间）",
+ "Labour, call-out: charged at every failure.": "人工/上门费用：每次故障时收取。",
+ "Enter a range (min–max): drawn uniformly at each action": "输入范围（最小–最大）：每次操作均匀抽取",
+ "The spare part or replacement unit, charged at every failure.": "备件或更换单元：每次故障时收取。",
+ "Charged while this block is down, even if the system is up (a degraded-mode penalty). System-wide lost production is set on the diagram.": "模块停机期间收取，即使系统仍在运行（降级模式惩罚）。全系统生产损失在框图上设置。",
+ "Buying the unit: counted in the total cost of ownership and the cheapest design, not the running cost.": "购买单元：计入总拥有成本和最便宜设计，不计入运行成本。",
+ "A block that works at reduced output part of the time": "部分时间以降低产能运行的模块",
+ "Capacity while it works": "模块工作时的容量",
+ "Charged for every unit of time the whole system is down (lost production).": "整个系统停机期间按时间单位收取（生产损失）。",
+ "Price the system's downtime to weigh repairs, maintenance and spare units against the production they save. Costs are in ": "为系统停机定价，以权衡维修、保养和备件成本与其挽回的生产损失。成本单位为 ",
+ "To": "至",
+ "— x-axis limit": "— X 轴上限",
+ "Given survived to": "给定已存活至",
+ "Design life at R": "设计寿命（给定 R）",
+ "As of now": "当前",
+ "from today's ages": "从当前役龄起算",
+ "Out to (the horizon)": "计算时间范围（截止到）",
+ "Out to (from now)": "计算时间范围（从现在起）",
+ "Long run": "长期"
+});})();
+
+
+/* modi-extra-1217b */
+;(function(){var s=window.__RELIAFY_ZH_EXTRA__||(window.__RELIAFY_ZH_EXTRA__={});Object.assign(s,{
+ "h": "小时",
+ "H": "小时"
+});})();
+
 /* trim-final */
 ;(function(){var s=window.__RELIAFY_ZH_EXTRA__||{},o={};for(var k in s){var t=k.trim();if(t)o[t]=s[k];}window.__RELIAFY_ZH_EXTRA__=o;})();
